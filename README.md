@@ -1,44 +1,50 @@
 # SOC Analyst Training
 
-Quiz (452 questions) and spaced-repetition glossary (172 illustrated cards) for entry-level SOC analysts.
-Runs entirely in the browser: no server code, no accounts, no tracking, no third-party requests.
+**Open the app: https://benjaminbrociner.github.io/soc-training/**
 
-## Use it on a computer
-Double-click `index.html`. Everything works except installing and offline mode, which need a web address.
+Free practice for entry-level SOC (Security Operations Center) analysts: a quiz of 452 questions and a spaced-repetition glossary of 172 illustrated cards.
+It runs entirely in the browser, works offline once installed, and has no accounts, tracking or third-party requests.
 
-## Put it on students' phones (Android and iPhone)
-Phones cannot reliably open an HTML file from storage, so host this folder as a static website.
-Free and simple: **GitHub Pages**.
+## What's inside
 
-1. Create a GitHub repository and upload everything in this folder (keep the folder structure).
-2. In the repository: Settings, then Pages, then "Deploy from a branch", choose `main` and `/ (root)`.
-3. After a minute the site is at `https://<your-user>.github.io/<repo>/`. Share that link (or a QR code of it).
+**Quiz: 452 questions.** Every answer comes with an explanation. Choose practice mode (answer shown after each question) or exam mode (score at the end).
 
-Netlify Drop, Cloudflare Pages or any school web server work the same way: upload the folder as it is.
-It must be served over **https** for install and offline mode to work.
+| Topic | Questions | Sections |
+|---|---|---|
+| Security operations | 218 | SOC fundamentals, attack and incident scenarios, Windows event logs, phishing and email analysis, malware and MITRE ATT&CK, incident response and forensics, threat intel and vulnerabilities, web attacks and web logs, identity / Active Directory / cloud |
+| Networking | 110 | OSI model basics, one section per layer (1 to 7), applied networking and crypto |
+| Linux command line | 84 | Pick the right command, read the command (basics and investigation) |
+| Windows & PowerShell | 40 | Read the command (basics and investigation) |
 
-Students then:
-- **Android (Chrome):** open the link, then Settings (top-right icon), then *Install on this device*. Or use Chrome's menu, then *Add to Home screen*.
-- **iPhone/iPad (Safari or Chrome):** open the link, tap **Share**, then **Add to Home Screen**.
+**Glossary: 172 cards.** Each card has a definition, why it matters to an analyst, and an illustration. It covers security tools and concepts (67), IT infrastructure (59), security roles (31) and IT roles (15). Cards you miss come back sooner; cards you know come back later.
 
-Once installed it opens full screen and works offline. Pictures are saved for offline use as they are viewed.
+## Install it on a phone
+Open the link above on the phone, then:
+- **Android (Chrome):** tap the Settings icon (top right), then **Install on this device**. If that button isn't shown, use Chrome's ⋮ menu, then **Add to Home screen** or **Install app**.
+- **iPhone / iPad (Safari):** tap **Share**, then **Add to Home Screen**.
 
-## Good to know
-- Progress is stored on each device (localStorage). Students can move it with Settings, then Export / Import.
-- On iPhone, Safari can delete a website's saved data if it is not opened for 7 days. Installed home-screen apps are exempt, so tell iPhone students to install it.
-- On iPhone the home-screen app and Safari keep **separate** progress.
+Once installed it opens full screen like an app and works without internet. Pictures are saved for offline use the first time each one is viewed.
 
-## Updating content
-Questions and cards are the JSON inside `<script id="app-data">` in `index.html`.
-Pictures are `img/<deck>-<rank>.webp` (1200x670).
-After any change, bump `VERSION` in `sw.js` (for example `soc-training-v2`) so installed copies update on their next online launch.
+## Your progress
+- Progress is saved on each device, in that browser only. Nothing is sent anywhere.
+- To move progress to another device: Settings, then **Export** on the old device, and **Import** on the new one.
+- **iPhone:** Safari can erase a website's saved progress if the site isn't opened for 7 days. Installing it to the Home Screen prevents this. The Home Screen app and Safari keep separate progress.
+
+## Updating the app (maintainer)
+1. Edit the files in this repository:
+   - Questions and glossary cards are the JSON inside `<script type="application/json" id="app-data">` in `index.html`.
+   - Pictures are `img/<deck>-<rank>.webp` (1200×670).
+2. **Raise `VERSION` in `sw.js` by one** (it is now `soc-training-v2`, so the next is `soc-training-v3`). Without this, phones that installed the app keep showing the old version.
+3. Commit and push to `main`. The site updates about a minute later, and installed apps update the next time they are opened online.
+
+To use it on a computer without internet, download the repository (Code, then Download ZIP) and open `index.html`. Everything works except installing and offline mode, which need the web address.
 
 ## Files
 | File | What it is |
 |---|---|
 | `index.html` | Page, styles and the question/card data |
 | `app.js` | All app logic |
-| `sw.js` | Service worker (offline cache) |
-| `manifest.webmanifest`, `icons/` | Home-screen install metadata and icons |
-| `fonts/` | IBM Plex, self-hosted (no Google Fonts request) |
+| `sw.js` | Service worker (offline cache and updates) |
+| `manifest.webmanifest`, `icons/` | Home-screen install details and icons |
+| `fonts/` | IBM Plex fonts, stored here instead of loaded from Google |
 | `img/` | Glossary illustrations |
