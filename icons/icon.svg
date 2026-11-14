@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#16222b"/>
+  <rect x="96" y="150" width="320" height="212" rx="22" fill="#162027" stroke="#6aa6e6" stroke-width="10"/>
+  <text x="256" y="262" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-weight="700" font-size="96" letter-spacing="-3" fill="#e2eaef">SOC</text>
+  <rect x="150" y="296" width="44" height="12" rx="3" fill="#58bd8b"/>
+  <rect x="206" y="296" width="96" height="12" rx="3" fill="#2e3d47"/>
+  <rect x="314" y="296" width="48" height="12" rx="3" fill="#e48b47"/>
+</svg>
