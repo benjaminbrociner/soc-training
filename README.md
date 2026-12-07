@@ -70,4 +70,5 @@ The installed app opens full screen and works without internet. Each picture is 
 
 ## License
 
-[MIT](LICENSE)
+The app's code and content are under the [MIT License](LICENSE).
+The IBM Plex fonts in `fonts/` are © IBM Corp. and are redistributed under the [SIL Open Font License 1.1](fonts/OFL.txt).
