@@ -66,7 +66,7 @@ let cfg = Object.assign({}, DEF_CFG);
   if(isObj(stored)) for(const k of Object.keys(DEF_CFG))
     if(Object.prototype.hasOwnProperty.call(stored, k) && (DEF_CFG[k] === null || typeof stored[k] === typeof DEF_CFG[k])) cfg[k] = stored[k]; }
 if(!Array.isArray(cfg.qsubs) || !cfg.qsubs.every(i => SUBS[i])) cfg.qsubs = SUBS.map((_,i) => i);
-/* Sections added in an update start switched on, even for students who had narrowed their topic choice.
+/* Sections added in an update start switched on, even for learners who had narrowed their topic choice.
    nsubs = how many sections existed when the config was saved (v1 had 16). Only append new sections at the end of "subs". */
 { const known = Math.round(Math.min(Math.max(Number(cfg.nsubs) || 0, 0), SUBS.length));
   for(let i = known; i < SUBS.length; i++) if(!cfg.qsubs.includes(i)) cfg.qsubs.push(i);
@@ -461,7 +461,7 @@ function renderG(){
     if(src && img.dataset.k !== k){ img.dataset.k = k; img.src = src; img.alt = "Illustration for " + c.term; }
     $("gFoot").textContent = deckShort(c.deck) + " / " + c.group + " / " + c.rank;
   } else {
-    /* warm the picture while the student is still thinking, so it is there the moment they reveal */
+    /* warm the picture while the learner is still thinking, so it is there the moment they reveal */
     const src = imgFor(keyOf(c)); if(src){ const pre = new Image(); pre.decoding = "async"; pre.src = src; }
   }
   renderAct(); renderChrome();

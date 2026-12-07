@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#162027" media="(prefers-color-scheme: dark)">
 <style>
-/* Fonts are served from this folder (no Google request: better for student privacy, and works offline).
+/* Fonts are served from this folder (no Google request: better for privacy, and works offline).
    unicode-range lets arrows and other symbols fall back to the system font. */
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -81,7 +81,7 @@ h1,h2,h3{text-wrap:balance}
 /* 100dvh = the height actually visible between the phone browser's toolbars (falls back to 100% on old browsers) */
 .app{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);
   padding:var(--top) env(safe-area-inset-right,0px) var(--bot) env(safe-area-inset-left,0px)}
-/* phones: no 300ms double-tap-zoom wait on controls, no text selection when a student long-presses a button */
+/* phones: no 300ms double-tap-zoom wait on controls, no text selection when someone long-presses a button */
 button,.chip,.trow,label{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .appbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:-.01em}
