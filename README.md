@@ -67,3 +67,7 @@ The installed app opens full screen and works without internet. Each picture is 
 - Progress is saved on your device, in the browser you use. It is not shared between devices.
 - To move it to another device, open Settings and tap **Export** on the old device, then **Import** on the new one.
 - **iPhone:** Safari may erase a website's saved progress if you don't open it for 7 days. Adding the app to your Home Screen prevents this. The Home Screen app and Safari keep separate progress.
+
+## License
+
+[MIT](LICENSE)
